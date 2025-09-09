@@ -1,0 +1,96 @@
+<header class="main-header">
+  <div class="header-container">
+    <!-- Mobile Menu Button -->
+    <button 
+      class="mobile-menu-btn"
+      *ngIf="isHandset$ | async"
+      (click)="toggleMobileMenu()">
+      ☰
+    </button>
+
+    <!-- Logo -->
+    <div class="logo" (click)="navigateToHome()">
+      <span class="logo-icon">✈</span>
+      <span class="logo-text">{{ 'nav.logo' | translate }}</span>
+    </div>
+
+    <!-- Desktop Navigation -->
+    <nav class="desktop-nav" *ngIf="!(isHandset$ | async)">
+      
+      <a [routerLink]="['/']" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+     {{ 'nav.home' | translate }} </a>
+      <a [routerLink]="['/search']" routerLinkActive="active">
+       {{ 'nav.search' | translate }}
+      </a>
+      <a [routerLink]="['/contact']" routerLinkActive="active">
+         {{ 'nav.contact' | translate }}
+      </a>
+    </nav>
+
+    <!-- Actions -->
+    <div class="header-actions">
+      <!-- Language Switcher -->
+      <div class="language-menu">
+        <button (click)="switchLanguage(currentLanguage === 'ar' ? 'en' : 'ar')" class="lang-btn">
+          <span class="material-icons-round">language</span> {{ 'nav.language' | translate }}
+        </button>
+      </div>
+
+      <!-- User Menu -->
+      <div class="user-menu">
+        <button class="user-btn">
+          <span class="material-icons-round">person</span> 
+    <span class="account-text">{{ 'nav.account' | translate }}</span>
+        </button>
+        <div class="user-dropdown">
+          <button>{{ 'nav.login' | translate }}</button>
+          <button>{{ 'nav.register' | translate }}</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile Menu Overlay -->
+<div class="mobile-menu-overlay" 
+     *ngIf="mobileMenuOpen && (isHandset$ | async)" 
+     (click)="toggleMobileMenu()"></div>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" [class.open]="mobileMenuOpen && (isHandset$ | async)">
+  <div class="mobile-nav-header">
+    <div class="logo">
+      <span class="logo-icon">✈</span>
+      <span class="logo-text">{{ 'nav.logo' | translate }}</span>
+    </div>
+    <button (click)="toggleMobileMenu()" class="close-btn">
+      <span class="material-icons-round">close</span>
+    </button>
+  </div>
+
+  <nav class="mobile-nav-list">
+    <a [routerLink]="['/']" (click)="toggleMobileMenu()" routerLinkActive="active">
+      <span class="material-icons-round">home</span>
+ {{ 'nav.home' | translate }}
+    </a>
+    <a [routerLink]="['/search']" (click)="toggleMobileMenu()" routerLinkActive="active">
+      <span class="material-icons-round">search</span> {{ 'nav.search' | translate }}
+    </a>
+    <a [routerLink]="['/contact']" (click)="toggleMobileMenu()" routerLinkActive="active">
+      <span class="material-icons-round">phone</span> {{ 'nav.contact' | translate }}
+    </a>
+    
+    <div class="mobile-lang-section">
+      <h4> <span class="material-icons-round">language</span>
+ {{ 'nav.language' | translate }}</h4>
+      <button (click)="switchLanguage('ar'); toggleMobileMenu()" 
+              [class.active]="currentLanguage === 'ar'">
+        العربية
+      </button>
+      <button (click)="switchLanguage('en'); toggleMobileMenu()" 
+              [class.active]="currentLanguage === 'en'">
+        English
+      </button>
+    </div>
+  </nav>
+</div>

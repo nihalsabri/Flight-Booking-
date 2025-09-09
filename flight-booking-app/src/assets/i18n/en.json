@@ -1,0 +1,107 @@
+{
+  "nav": {
+    "home": "Home",
+    "search": "Search",
+    "myBookings": "My Bookings",
+    "offers": "Offers",
+    "contact": "Contact Us",
+    "language": "Language",
+    "login": "Login",
+    "register": "Register"
+  },
+  "home": {
+    "hero": {
+      "title": "Book Your Perfect Flight",
+      "subtitle": "Discover the world with the best deals and competitive prices",
+      "searchButton": "Search Flights"
+    },
+    "features": {
+      "title": "Our Features",
+      "bestPrices": "Best Prices",
+      "bestPricesDesc": "We guarantee the best available prices",
+      "secure": "Secure Booking",
+      "secureDesc": "Safe and secure booking with latest security technology",
+      "support": "24/7 Support",
+      "supportDesc": "Support team available around the clock to help you"
+    },
+    "destinations": {
+      "title": "Popular Destinations"
+    }
+  },
+  "search": {
+    "from": "From",
+    "to": "To",
+    "departure": "Departure Date",
+    "return": "Return Date",
+    "passengers": "Passengers",
+    "class": "Class",
+    "searchFlights": "Search Flights",
+    "oneWay": "One Way",
+    "roundTrip": "Round Trip",
+    "economy": "Economy",
+    "business": "Business",
+    "first": "First",
+    "adults": "Adults",
+    "children": "Children",
+    "infants": "Infants"
+  },
+  "flight": {
+    "departure": "Departure",
+    "arrival": "Arrival",
+    "duration": "Duration",
+    "price": "Price",
+    "airline": "Airline",
+    "flightNumber": "Flight Number",
+    "aircraft": "Aircraft",
+    "availableSeats": "Available Seats",
+    "bookNow": "Book Now",
+    "details": "Details",
+    "amenities": "Amenities",
+    "baggage": "Baggage",
+    "cabin": "Cabin Baggage",
+    "checked": "Checked Baggage"
+  },
+  "booking": {
+    "passengerInfo": "Passenger Information",
+    "contactInfo": "Contact Information",
+    "paymentInfo": "Payment Information",
+    "firstName": "First Name",
+    "lastName": "Last Name",
+    "dateOfBirth": "Date of Birth",
+    "nationality": "Nationality",
+    "passportNumber": "Passport Number",
+    "passportExpiry": "Passport Expiry",
+    "email": "Email",
+    "phone": "Phone",
+    "confirmBooking": "Confirm Booking",
+    "totalPrice": "Total Price",
+    "bookingReference": "Booking Reference"
+  },
+  "common": {
+    "loading": "Loading...",
+    "error": "An error occurred",
+    "success": "Success",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "save": "Save",
+    "edit": "Edit",
+    "delete": "Delete",
+    "back": "Back",
+    "next": "Next",
+    "previous": "Previous",
+    "close": "Close",
+    "select": "Select",
+    "required": "Required",
+    "years": "years"
+  },
+  "footer": {
+    "aboutUs": "About Us",
+    "privacy": "Privacy Policy",
+    "terms": "Terms & Conditions",
+    "contact": "Contact Us",
+    "followUs": "Follow Us",
+    "newsletter": "Newsletter",
+    "subscribe": "Subscribe",
+    "copyright": "All Rights Reserved"
+  }
+}

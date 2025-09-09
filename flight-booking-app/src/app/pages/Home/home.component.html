@@ -1,0 +1,344 @@
+<div class="home-container">
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-content">
+      <h1>{{ 'home.hero.title' | translate }}</h1>
+      <p>{{ 'home.hero.subtitle' | translate }}</p>
+      
+      <!-- Advanced Search Form -->
+      <div class="hero-search">
+        <div class="search-form-advanced">
+          <!-- Trip Type Selection -->
+          <div class="trip-type-selector">
+            <input type="radio" id="oneWay" name="tripType" value="oneWay" 
+                   [(ngModel)]="searchForm.tripType" (change)="onTripTypeChange()">
+            <label for="oneWay">{{ 'search.oneWay' | translate }}</label>
+            
+            <input type="radio" id="roundTrip" name="tripType" value="roundTrip" 
+                   [(ngModel)]="searchForm.tripType" (change)="onTripTypeChange()">
+            <label for="roundTrip">{{ 'search.roundTrip' | translate }}</label>
+
+            <input type="radio" id="multiCity" name="tripType" value="multiCity" 
+         [(ngModel)]="searchForm.tripType" (change)="onTripTypeChange()">
+  <label for="multiCity">{{ 'search.multicity' | translate }}</label>
+
+          </div>
+
+          <div class="search-row">
+            <!-- Origin -->
+
+            <div class="form-group location-group">
+              <label>{{ 'search.from' | translate }}</label>
+              <div class="input-with-icon">
+                <input type="text" 
+                       [(ngModel)]="searchForm.origin" 
+                       [placeholder]=" 'search.placeholder' | translate" 
+                       class="location-input">
+                <div class="location-suggestions" *ngIf="showOriginSuggestions">
+                  <div class="suggestion-item" 
+                       *ngFor="let suggestion of originSuggestions"
+                       (click)="selectOrigin(suggestion)">
+                    {{ suggestion.name }} ({{ suggestion.code }})
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+
+            <!-- Swap Button -->
+            <div class="swap-btn-container">
+              <button class="swap-btn" type="button" (click)="swapLocations()">⇄</button>
+            </div>
+            
+            <!-- Destination -->
+            <div class="form-group location-group">
+              <label>{{ 'search.to' | translate }}</label>
+              <div class="input-with-icon">
+                <input type="text" 
+                       [(ngModel)]="searchForm.destination" 
+                       [placeholder]=" 'search.placeholder' | translate" 
+                       class="location-input">
+                <div class="location-suggestions" *ngIf="showDestinationSuggestions">
+                  <div class="suggestion-item" 
+                       *ngFor="let suggestion of destinationSuggestions"
+                       (click)="selectDestination(suggestion)">
+                    {{ suggestion.name }} ({{ suggestion.code }})
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Dates -->
+            <div class="form-group date-group">
+              <label>{{ 'search.departure' | translate }}</label>
+              <div class="input-with-icon">
+                <input type="date" 
+                       [(ngModel)]="searchForm.departureDate" 
+                       class="date-input">
+              </div>
+            </div>
+            
+            <div class="form-group date-group return-date" 
+                 [style.display]="searchForm.tripType === 'roundTrip' ? 'block' : 'none'">
+              <label>{{ 'search.return' | translate }}</label>
+              <div class="input-with-icon">
+                <input type="date" 
+                       [(ngModel)]="searchForm.returnDate" 
+                       class="date-input">
+              </div>
+            </div>
+            
+          </div>
+          <!-- Multi-City Flights Section -->
+<div class="multi-city-flights" *ngIf="searchForm.tripType === 'multiCity'">
+  <div class="multi-city-header">
+    <h4>{{ 'search.multiCity.title' | translate }}</h4>
+    <button type="button" class="add-flight-btn" (click)="addFlightSegment()">
+      + {{ 'search.multiCity.addFlight' | translate }}
+    </button>
+  </div>
+
+  <div class="flight-segments">
+    <div class="flight-segment" *ngFor="let segment of searchForm.flightSegments; let i = index">
+      <div class="segment-header">
+        <span class="segment-number">{{ 'search.multiCity.segment' | translate }} {{ i + 1 }}</span>
+        <button type="button" class="remove-segment-btn" 
+                *ngIf="searchForm.flightSegments.length > 1" 
+                (click)="removeFlightSegment(i)">
+          ✕
+        </button>
+      </div>
+      
+      <div class="segment-content">
+        <!-- From -->
+        <div class="form-group location-group">
+          <label>{{ 'search.from' | translate }}</label>
+          <div class="input-with-icon">
+            <input type="text" 
+                   [(ngModel)]="segment.origin" 
+                   [placeholder]="'search.placeholder' | translate" 
+                   class="location-input"
+                   (focus)="showDestinationSuggestions = true"
+       (blur)="hideDestinationSuggestions()">
+          </div>
+        </div>
+        
+    <!-- Swap Button for this segment -->
+        <div class="swap-btn-container">
+          <button class="swap-btn" type="button" (click)="swapSegmentLocations(i)">⇄</button>
+        </div>
+
+        <!-- To -->
+        <div class="form-group location-group">
+          <label>{{ 'search.to' | translate }}</label>
+          <div class="input-with-icon">
+            <input type="text" 
+                   [(ngModel)]="segment.destination" 
+                   [placeholder]="'search.placeholder' | translate" 
+                   class="location-input"
+                  (focus)="showOriginSuggestions = true"
+       (blur)="hideOriginSuggestions()">
+          </div>
+        </div>
+
+        <!-- Date -->
+        <div class="form-group date-group">
+          <label>{{ 'search.departure' | translate }}</label>
+          <div class="input-with-icon">
+            <input type="date" 
+                   [(ngModel)]="segment.departureDate" 
+                   class="date-input">
+          </div>
+        </div>
+
+
+
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+          <div class="search-row-bottom">
+            <!-- Passengers Dropdown -->
+            <div class="form-group dropdown-group">
+              <label>{{ 'search.passengers' | translate }}</label>
+              <div class="dropdown-container">
+                <div class="dropdown-trigger" 
+                     [class.active]="activeDropdown === 'passengers'"
+                     (click)="toggleDropdown('passengers')">
+                  <span class="dropdown-text">{{ getPassengersText() }}</span>
+                  <span class="dropdown-arrow">▼</span>
+                </div>
+                <div class="dropdown-menu" 
+                     [class.show]="activeDropdown === 'passengers'">
+                  <div class="passenger-counter">
+                    <div class="counter-row">
+                      <div class="counter-info">
+                        <span class="counter-label">{{ 'search.adults' | translate }}</span>
+                        <small>12+ {{ 'common.years' | translate }}</small>
+                      </div>
+                      <div class="counter-controls">
+                        <button type="button" 
+                                class="counter-btn minus" 
+                                [disabled]="searchForm.passengers.adults <= 1"
+                                (click)="updatePassengerCount('adults', -1)">−</button>
+                        <span class="counter-value">{{ searchForm.passengers.adults }}</span>
+                        <button type="button" 
+                                class="counter-btn plus" 
+                                (click)="updatePassengerCount('adults', 1)">+</button>
+                      </div>
+                    </div>
+                    
+                    <div class="counter-row">
+                      <div class="counter-info">
+                        <span class="counter-label">{{ 'search.children' | translate }}</span>
+                        <small>2-11 {{ 'common.years' | translate }}</small>
+                      </div>
+                      <div class="counter-controls">
+                        <button type="button" 
+                                class="counter-btn minus" 
+                                [disabled]="searchForm.passengers.children <= 0"
+                                (click)="updatePassengerCount('children', -1)">−</button>
+                        <span class="counter-value">{{ searchForm.passengers.children }}</span>
+                        <button type="button" 
+                                class="counter-btn plus" 
+                                (click)="updatePassengerCount('children', 1)">+</button>
+                      </div>
+                    </div>
+                    
+                    <div class="counter-row">
+                      <div class="counter-info">
+                        <span class="counter-label">{{ 'search.infants' | translate }}</span>
+                        <small><2 {{ 'common.years' | translate }}</small>
+                      </div>
+                      <div class="counter-controls">
+                        <button type="button" 
+                                class="counter-btn minus" 
+                                [disabled]="searchForm.passengers.infants <= 0"
+                                (click)="updatePassengerCount('infants', -1)">−</button>
+                        <span class="counter-value">{{ searchForm.passengers.infants }}</span>
+                        <button type="button" 
+                                class="counter-btn plus" 
+                                [disabled]="searchForm.passengers.infants >= searchForm.passengers.adults"
+                                (click)="updatePassengerCount('infants', 1)">+</button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="dropdown-footer">
+                    <button type="button" 
+                            class="apply-btn" 
+                            (click)="applyPassengerSelection()">
+                      {{ 'common.confirm' | translate }}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Class Dropdown -->
+            <div class="form-group dropdown-group">
+              <label>{{ 'search.class' | translate }}</label>
+              <div class="dropdown-container">
+                <div class="dropdown-trigger" 
+                     [class.active]="activeDropdown === 'class'"
+                     (click)="toggleDropdown('class')">
+                  <span class="dropdown-text">{{ getClassText() }}</span>
+                  <span class="dropdown-arrow">▼</span>
+                </div>
+                <div class="dropdown-menu" 
+                     [class.show]="activeDropdown === 'class'">
+                  <div class="class-option" 
+                       *ngFor="let option of classOptions"
+                       (click)="selectClass(option.value)">
+                    <div class="class-info">
+                      <span class="class-name">{{ option.name }}</span>
+                      <small>{{ option.description }}</small>
+                    </div>
+                    <span class="class-icon">{{ option.icon }}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Search Button -->
+            <div class="search-btn-container">
+              <button class="search-btn-advanced" 
+                      type="button" 
+                      (click)="performSearch()"
+                      [disabled]="!isFormValid()">
+                <span class="search-text">{{ 'home.hero.searchButton' | translate }}</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Features Section -->
+  <section class="features-section">
+    <div class="container">
+      <h2>{{ 'home.features.label' | translate }}</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">
+        <i class="fas fa-money-bill-wave fa-2x"></i>
+
+   </div>   
+
+          <h3>{{ 'home.features.bestPrices' | translate }}</h3>
+          <p>{{ 'home.features.bestPricesDesc' | translate }}</p>
+        </div>
+        <div class="feature-card">
+           <div class="feature-icon">
+        <i class="fas fa-shield fa-2x"></i>
+    </div>   
+          <h3>{{ 'home.features.secure' | translate }}</h3>
+          <p>{{ 'home.features.secureDesc' | translate }}</p>
+        </div>
+        <div class="feature-card">
+<div class="feature-icon">
+        <i class="fas fa-phone fa-2x"></i>
+    </div>     
+    <h3>{{ 'home.features.support' | translate }}</h3>
+          <p>{{ 'home.features.supportDesc' | translate }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Popular Destinations -->
+  <section class="destinations-section" *ngIf="popularDestinations.length > 0">
+    <div class="container">
+      <h2>{{ 'home.destinations.title' | translate }}</h2>
+      
+      <div class="loading-spinner" *ngIf="loading">
+        {{ 'common.loading' | translate }}
+      </div>
+      
+      <div class="error-message" *ngIf="error">
+        {{ error }}
+      </div>
+      
+      <div class="destinations-grid" *ngIf="!loading && !error">
+        <div class="destination-card" *ngFor="let flight of popularDestinations">
+          <div class="destination-image">
+            <span class="city-icon">🏙️</span>
+          </div>
+          <div class="destination-info">
+            <h3>{{ flight.destination.city }}</h3>
+            <p>{{ flight.destination.country }}</p>
+            <div class="flight-details">
+              <!-- <span class="price">{{ formatPrice(flight.price) }}</span> -->
+              <span class="airline">{{ flight.airline }}</span>
+            </div>
+            <button class="book-btn" [routerLink]="['/flight', flight.id]">
+              {{ 'flight.bookNow' | translate }}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

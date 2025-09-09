@@ -1,0 +1,107 @@
+{
+  "nav": {
+    "home": "الرئيسية",
+    "search": "البحث",
+    "myBookings": "حجوزاتي",
+    "offers": "العروض",
+    "contact": "اتصل بنا",
+    "language": "اللغة",
+    "login": "تسجيل الدخول",
+    "register": "إنشاء حساب"
+  },
+  "home": {
+    "hero": {
+      "title": "احجز رحلتك المثالية",
+      "subtitle": "اكتشف العالم مع أفضل العروض والأسعار التنافسية",
+      "searchButton": "ابحث عن الرحلات"
+    },
+    "features": {
+      "title": "مميزاتنا",
+      "bestPrices": "أفضل الأسعار",
+      "bestPricesDesc": "نضمن لك أفضل الأسعار المتاحة",
+      "secure": "حجز آمن",
+      "secureDesc": "حجز آمن ومضمون بأحدث تقنيات الأمان",
+      "support": "دعم 24/7",
+      "supportDesc": "فريق دعم متاح طوال اليوم لمساعدتك"
+    },
+    "destinations": {
+      "title": "الوجهات الشائعة"
+    }
+  },
+  "search": {
+    "from": "من",
+    "to": "إلى",
+    "departure": "تاريخ المغادرة",
+    "return": "تاريخ العودة",
+    "passengers": "المسافرين",
+    "class": "الدرجة",
+    "searchFlights": "البحث عن الرحلات",
+    "oneWay": "ذهاب فقط",
+    "roundTrip": "ذهاب وعودة",
+    "economy": "اقتصادية",
+    "business": "رجال أعمال",
+    "first": "أولى",
+    "adults": "البالغين",
+    "children": "الأطفال",
+    "infants": "الرضع"
+  },
+  "flight": {
+    "departure": "المغادرة",
+    "arrival": "الوصول",
+    "duration": "مدة الرحلة",
+    "price": "السعر",
+    "airline": "شركة الطيران",
+    "flightNumber": "رقم الرحلة",
+    "aircraft": "نوع الطائرة",
+    "availableSeats": "المقاعد المتاحة",
+    "bookNow": "احجز الآن",
+    "details": "التفاصيل",
+    "amenities": "الخدمات المتاحة",
+    "baggage": "الأمتعة",
+    "cabin": "أمتعة يدوية",
+    "checked": "أمتعة مسجلة"
+  },
+  "booking": {
+    "passengerInfo": "معلومات المسافرين",
+    "contactInfo": "معلومات الاتصال",
+    "paymentInfo": "معلومات الدفع",
+    "firstName": "الاسم الأول",
+    "lastName": "اسم العائلة",
+    "dateOfBirth": "تاريخ الميلاد",
+    "nationality": "الجنسية",
+    "passportNumber": "رقم جواز السفر",
+    "passportExpiry": "تاريخ انتهاء الجواز",
+    "email": "البريد الإلكتروني",
+    "phone": "رقم الهاتف",
+    "confirmBooking": "تأكيد الحجز",
+    "totalPrice": "السعر الإجمالي",
+    "bookingReference": "رقم الحجز"
+  },
+  "common": {
+    "loading": "جاري التحميل...",
+    "error": "حدث خطأ",
+    "success": "تم بنجاح",
+    "cancel": "إلغاء",
+    "confirm": "تأكيد",
+    "save": "حفظ",
+    "edit": "تعديل",
+    "delete": "حذف",
+    "back": "رجوع",
+    "next": "التالي",
+    "previous": "السابق",
+    "close": "إغلاق",
+    "select": "اختر",
+    "required": "مطلوب",
+    "years": "سنوات"
+  },
+  "footer": {
+    "aboutUs": "من نحن",
+    "privacy": "سياسة الخصوصية",
+    "terms": "الشروط والأحكام",
+    "contact": "اتصل بنا",
+    "followUs": "تابعنا",
+    "newsletter": "النشرة الإخبارية",
+    "subscribe": "اشترك",
+    "copyright": "جميع الحقوق محفوظة"
+  }
+}

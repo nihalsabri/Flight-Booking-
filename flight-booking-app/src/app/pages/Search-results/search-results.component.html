@@ -1,0 +1,123 @@
+<div class="search-body">
+<div class="search-results-container">
+  <div class="results-header">
+    <h2>{{ dir === 'ltr' ? 'Search Results' : 'نتائج البحث' }}</h2>
+    <div class="results-count" *ngIf="!loading && flights.length > 0">
+      {{ flights.length }} {{ dir === 'ltr' ? 'flights found' : 'رحلة وجدت' }}
+    </div>
+  </div>
+  
+  <div class="filters-section">
+    <div class="filters-grid">
+      <div class="filter-group">
+        <label>{{ dir === 'ltr' ? 'Airline' : 'شركة الطيران' }}</label>
+        <input type="text" [(ngModel)]="filters.airline" (change)="applyFilters()" 
+               [placeholder]="dir === 'ltr' ? 'Filter by airline' : 'بحث بالشركة'">
+      </div>
+      
+      <div class="filter-group">
+        <label>{{ dir === 'ltr' ? 'Sort by' : 'ترتيب حسب' }}</label>
+        <select [(ngModel)]="filters.sort" (change)="applySort()">
+          <option value="price">{{ dir === 'ltr' ? 'Price' : 'السعر' }}</option>
+          <option value="duration">{{ dir === 'ltr' ? 'Duration' : 'المدة' }}</option>
+          <option value="airline">{{ dir === 'ltr' ? 'Airline' : 'الشركة' }}</option>
+          <option value="stops">{{ dir === 'ltr' ? 'Stops' : 'التوقفات' }}</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading Skeleton -->
+  <div class="loading-skeleton" *ngIf="loading">
+    <div class="skeleton-card" *ngFor="let item of [1,2,3,4]"></div>
+  </div>
+
+  <!-- Results Grid -->
+  <div class="results-grid" *ngIf="!loading && flights.length > 0">
+    <div class="flight-card" *ngFor="let flight of flights; let i = index" 
+         [class.best-deal]="i === 0">
+      <!-- <div class="best-deal-badge" *ngIf="i === 0">
+        {{ dir === 'ltr' ? 'Best Deal' : 'أفضل عرض' }}
+      </div> -->
+      
+      <div class="flight-header">
+        <div class="airline-info">
+          <!-- <div class="airline-logo"></div> -->
+          <div class="airline-name">{{ flight.airline }}</div>
+        </div>
+        <div class="flight-price">
+          <span class="currency">{{ dir === 'ltr' ? '$' : '﷼ ' }}</span>
+          {{ formatPrice(flight.price) }}
+        </div>
+      </div>
+
+        <div class="route-info">
+      <div class="departure">
+        <span class="time">{{ formatTime(flight.departure.time) }}</span>
+        <span class="city">{{ flight.origin.city }}</span>
+        <span class="airport">({{ flight.origin.code }})</span>
+      </div>
+
+      <div class="duration">
+        <div class="line"></div>
+        <span class="duration-text">{{ formatDuration(flight.duration) }}</span>
+        <div class="line"></div>
+      </div>
+
+      <div class="arrival">
+        <span class="time">{{ formatTime(flight.arrival.time) }}</span>
+        <span class="city">{{ flight.destination.city }}</span>
+        <span class="airport">({{ flight.destination.code }})</span>
+      </div>
+    </div>
+    
+      <div class="flight-details">
+        <div class="detail-item">
+  <div class="detail-icon">
+        <i class="fas fa-calendar-days"></i>
+    </div>          <div class="detail-content">
+            <div class="label">{{ dir === 'ltr' ? 'Date' : 'التاريخ' }}</div>
+            <div class="value">{{ flight.departure.date }}</div>
+          </div>
+        </div>
+        
+        <div class="flight-actions">
+        <button class="details-btn" type="button"  (click)="viewDetails(flight.id)">
+          <span class="btn-icon">  <i class="fas fa-eye btn-icon"></i>
+</span>
+          {{ dir === 'ltr' ? 'View Details' : 'عرض التفاصيل' }}
+        </button>
+    
+
+      </div>
+      </div>
+      
+      
+    </div>
+  </div>
+
+  <!-- Empty and Error States -->
+  <div *ngIf="!loading && flights.length === 0" class="empty-state">
+    <div class="state-icon">🔍</div>
+    <p>{{ dir === 'ltr' ? 'No flights found matching your search criteria' : 'لم يتم العثور على رحلات تطابق معايير البحث' }}</p>
+    
+    <div class="search-tips">
+      <h4>{{ dir === 'ltr' ? 'Search Tips' : 'نصائح البحث' }}</h4>
+      <ul>
+        <li>{{ dir === 'ltr' ? 'Try different dates or airports' : 'جرب تواريخ أو مطارات مختلفة' }}</li>
+        <li>{{ dir === 'ltr' ? 'Check for typos in your search' : 'تحقق من الأخطاء الإملائية في البحث' }}</li>
+        <li>{{ dir === 'ltr' ? 'Be flexible with your travel dates' : 'كن مرناً في تواريخ السفر' }}</li>
+      </ul>
+    </div>
+  </div>
+
+  <div *ngIf="error" class="error-state">
+    <div class="state-icon">⚠️</div>
+    <p>{{ error }}</p>
+    <button class="retry-btn" (click)="loadFlights()">
+      <span class="btn-icon">🔄</span>
+      {{ dir === 'ltr' ? 'Try Again' : 'إعادة المحاولة' }}
+    </button>
+  </div>
+</div>
+</div>

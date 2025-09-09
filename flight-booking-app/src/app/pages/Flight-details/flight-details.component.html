@@ -1,0 +1,114 @@
+
+
+<div class="flight-detail-main">
+<div class="flight-details-container" *ngIf="!loading">
+  <div class="header">
+    <button class="back-btn" (click)="goBack()">← {{ 'common.back' | translate }}</button>
+    <h1>{{ 'flight.details.title' | translate }}</h1>
+  </div>
+
+  <div class="error-message" *ngIf="error">
+    {{ error }}
+  </div>
+
+  <div class="loading-spinner" *ngIf="loading">
+    {{ 'common.loading' | translate }}
+  </div>
+
+  <div class="flight-card" *ngIf="flight && !loading">
+    <div class="flight-header">
+      <!-- uncomment if the api inculde the status of the flight : taking off , etc -->
+      <!-- <div class="flight-status" [class.soon]="isFlightSoon()">
+        {{ getFlightStatus() }}
+      </div> -->
+      <div class="airline-info">
+        <h2>{{ flight.airline }}</h2>
+        <!-- <span class="flight-number">{{ flight.flightNumber }}</span> -->
+      </div>
+      
+    </div>
+
+    <div class="route-info">
+      <div class="departure">
+        <span class="time">{{ formatTime(flight.departure.time) }}</span>
+        <span class="city">{{ flight.origin.city }}</span>
+        <span class="airport">({{ flight.origin.code }})</span>
+      </div>
+
+      <div class="duration">
+        <div class="line"></div>
+        <span class="duration-text">{{ formatDuration(flight.duration) }}</span>
+        <div class="line"></div>
+      </div>
+
+      <div class="arrival">
+        <span class="time">{{ formatTime(flight.arrival.time) }}</span>
+        <span class="city">{{ flight.destination.city }}</span>
+        <span class="airport">({{ flight.destination.code }})</span>
+      </div>
+    </div>
+
+    <div class="flight-details">
+      <div class="detail-row">
+        <span class="label">{{ 'flight.details.date' | translate }}:</span>
+        <span class="value">{{ flight.departure.date }}</span>
+      </div>
+  
+      <div class="detail-row">
+        <span class="label">{{ 'flight.details.stops' | translate }}:</span>
+        <span class="value">{{ flight.stops }} {{ 'flight.details.stopsCount' | translate }}</span>
+      </div>
+      <div class="detail-row">
+  <span class="label">{{ 'flight.details.airline' | translate }}:</span>
+  <span class="value">{{ flight.airline }}</span>
+</div>
+
+    <div class="detail-row">
+  <span class="label">{{ 'flight.details.flightNumber' | translate }}:</span>
+  <span class="value">{{ flight.flightNumber }}</span>
+</div>
+</div>
+    <div class="amenities" *ngIf="flight.amenities && flight.amenities.length > 0">
+      <h3>{{ 'flight.details.amenities' | translate }}</h3>
+      <div class="amenities-list">
+        <span *ngFor="let amenity of flight.amenities" class="amenity">
+          {{ getAmenitiesIcon(amenity) }} {{ amenity }}
+        </span>
+      </div>
+    </div>
+
+    <div class="price-section">
+      <div class="price">
+        {{ formatPrice(flight.price) }}
+        <small>{{ 'flight.details.perPerson' | translate }}</small>
+      </div>
+      
+      <div class="actions">
+        <button class="share-btn" (click)="shareFlight()">
+          <i class="fas fa-share-alt fa-12x"></i>
+ {{ 'common.share' | translate }}
+        </button>
+        <button class="book-btn" (click)="bookFlight()">
+          <i class="fas fa-credit-card fa-12x"></i>
+ {{ 'flight.bookNow' | translate }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="related-flights" *ngIf="relatedFlights.length > 0">
+    <h3>{{ 'flight.related.title' | translate }}</h3>
+    <div class="related-flights-grid">
+      <div *ngFor="let relatedFlight of relatedFlights" 
+           class="related-flight-card"
+           (click)="selectRelatedFlight(relatedFlight)">
+        <div class="related-flight-info">
+          <span class="airline">{{ relatedFlight.airline }}</span>
+          <span class="time">{{ formatTime(relatedFlight.departure.time) }}</span>
+          <span class="price">{{ formatPrice(relatedFlight.price) }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>

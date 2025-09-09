@@ -1,0 +1,86 @@
+<footer class="footer" [dir]="getCurrentDirection()">
+  <div class="footer-container">
+    <div class="footer-main">
+      <!-- Company Info -->
+      <div class="footer-section">
+        <div class="logo">
+          <span class="logo-icon">✈</span>
+          <span class="logo-text">طيران</span>
+        </div>
+        <p class="company-description">
+    {{ 'footer.companyDescription' | translate }}
+        </p>
+        
+        <!-- <div class="social-links">
+          @for (social of socialLinks; track social.label) {
+            <a 
+              [href]="social.link" 
+              (click)="openSocialLink(social.link); $event.preventDefault()"
+              class="social-link"
+              [attr.aria-label]="social.label | translate"> 
+              <span class="social-icon">{{ getSocialIcon(social.icon) }}</span>
+            </a>
+          }
+        </div> -->
+      </div>
+
+      <!-- Company Links -->
+      <div class="footer-section">
+        <h4>{{ 'footer.company' | translate }}</h4>
+        <ul class="footer-links">
+          @for (link of footerLinks.company; track link.label) {
+            <li>
+              <a [routerLink]="link.link">{{ link.label | translate }}</a> 
+            </li>
+          }
+        </ul>
+      </div>
+
+      <!-- Support Links -->
+      <div class="footer-section">
+        <h4>{{ 'footer.support' | translate }}</h4>
+        <ul class="footer-links">
+          @for (link of footerLinks.support; track link.label) {
+            <li>
+              <a [routerLink]="link.link">{{ link.label | translate }}</a> 
+            </li>
+          }
+        </ul>
+      </div>
+
+      <!-- Legal Links -->
+      <div class="footer-section">
+        <h4>{{ 'footer.legal' | translate }}</h4>
+        <ul class="footer-links">
+          @for (link of footerLinks.legal; track link.label) {
+            <li>
+              <a [routerLink]="link.link">{{ link.label | translate }}</a> 
+            </li>
+          }
+        </ul>
+      </div>
+
+      <!-- Contact Info -->
+      <div class="footer-section">
+        <h4>{{ 'footer.contactInfo' | translate }}</h4> 
+        <div class="contact-info">
+          <p> <i class="fas fa-phone fa-1x"></i> {{ contactInfo.phone }}</p>
+          <p>   <i class="fas fa-envelope fa-1x"></i> {{ contactInfo.email }}</p>
+          <p> <i class="fas fa-map-marker-alt fa-1x"></i>{{ contactInfo.address }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Bottom -->
+    <div class="footer-bottom">
+      <div class="footer-bottom-content">
+        <p>&copy; {{ currentYear }} طيران. {{ 'footer.copyright' | translate }}</p>
+        
+        <div class="legal-links">
+          <a [routerLink]="'/terms'">{{ 'footer.links.terms' | translate }}</a> 
+          <a [routerLink]="'/privacy'">{{ 'footer.links.privacy' | translate }}</a> 
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
